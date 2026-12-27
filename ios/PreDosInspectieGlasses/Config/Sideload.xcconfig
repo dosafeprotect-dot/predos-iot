@@ -1,0 +1,6 @@
+#include "Release.xcconfig"
+
+// Gratis Apple ID / Personal Team: geen Hotspot Configuration of Wi-Fi-info.
+// Camerastreaming loopt via Bluetooth Classic (zie Info-Sideload.plist).
+CODE_SIGN_ENTITLEMENTS = PreDosInspectieGlasses/PreDosInspectieGlasses-Sideload.entitlements
+INFOPLIST_FILE = PreDosInspectieGlasses/Info-Sideload.plist
