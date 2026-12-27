@@ -84,7 +84,7 @@ Volgens Meta (DAT iOS, issue 276) streamt de camera dan via **Bluetooth Classic*
 
 ### Ongesigneerde IPA uit de cloud (geen Mac nodig)
 
-1. **GitHub Actions:** na een merge naar `main` start de workflow **iOS Sideload IPA** automatisch. Je kunt ze ook manueel starten via Actions → **iOS Sideload IPA** → **Run workflow**. Download artefact `PreDosInspectieBril-sideload`.
+1. **GitHub Actions:** na een merge naar `main` start de workflow **iOS Sideload IPA** automatisch op `macos-latest`. Je kunt ze ook manueel starten via Actions → **iOS Sideload IPA** → **Run workflow** en runner `macos-latest`, `macos-26` of `macos-15` kiezen. Download artefact `PreDosInspectieBril-sideload`.
 2. **Codemagic:** koppel deze repo, start workflow **iOS Sideload IPA (unsigned)** (`codemagic.yaml`). Download `PreDosInspectieBril-sideload.ipa`.
 3. Lokaal op een Mac: `bash ios/PreDosInspectieGlasses/scripts/build-unsigned-ipa.sh`.
 
