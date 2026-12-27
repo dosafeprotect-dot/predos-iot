@@ -1,0 +1,40 @@
+name: iOS Sideload IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/PreDosInspectieGlasses/**'
+      - '.github/workflows/ios-sideload-ipa.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-unsigned-ipa:
+    name: Unsigned Sideload IPA
+    runs-on: macos-15
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: ios/PreDosInspectieGlasses
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          sudo xcode-select -s /Applications/Xcode.app
+          xcodebuild -version
+
+      - name: Build unsigned Sideload IPA
+        run: bash scripts/build-unsigned-ipa.sh
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: PreDosInspectieBril-sideload
+          path: ios/PreDosInspectieGlasses/build/PreDosInspectieBril-sideload.ipa
+          if-no-files-found: error
+          retention-days: 14

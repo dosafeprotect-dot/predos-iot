@@ -1,0 +1,17 @@
+# Lokale Meta-/Apple-geheimen. Commit alleen Secrets.xcconfig.example.
+ios/PreDosInspectieGlasses/Config/Secrets.xcconfig
+
+# Build-uitvoer van de Sideload-IPA
+ios/PreDosInspectieGlasses/build/
+PreDosInspectieBril-sideload.ipa
+
+# Xcode / macOS
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+
+# Python
+__pycache__/
+*.pyc
+
